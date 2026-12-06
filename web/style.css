@@ -115,18 +115,6 @@ a { color: var(--accent); }
 }
 .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; flex: none; }
 .brand-mark svg { width: 32px; height: 32px; }
-.tabs {
-  display: flex; gap: 2px; padding: 4px;
-  border: 1px solid var(--border); border-radius: var(--pill); background: var(--surface);
-}
-.tabs a {
-  display: flex; align-items: center; min-height: 36px; padding: 0 16px;
-  border-radius: var(--pill); color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500;
-  transition: color 150ms ease-out, background-color 150ms ease-out;
-}
-.tabs a:hover { color: var(--ink); }
-.tabs a[aria-current="page"] { background: var(--surface-2); color: var(--ink); }
-.nav-actions { justify-self: end; display: flex; gap: 8px; }
 
 .icon-btn {
   display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0;
@@ -941,8 +929,6 @@ body.map-open { overflow: hidden; }
 @media (max-width: 600px) {
   .nav { grid-template-columns: auto 1fr auto; padding: 10px 12px; }
   .brand-name { display: none; }
-  .tabs { justify-self: center; }
-  .tabs a { padding: 0 14px; }
   .hero { padding-top: 24px; }
   .drawer-backdrop { background: var(--overlay); }
   .drawer {
@@ -1223,7 +1209,6 @@ a.ghost { display: inline-flex; align-items: center; text-decoration: none; }
 .msg-menu .icon { width: 18px; height: 18px; flex: none; color: var(--muted); }
 .welcome-lab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
 @media (max-width: 600px) {
-  .tabs a { min-height: 44px; display: inline-flex; align-items: center; }
   .send { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1250,4 +1235,10 @@ a.ghost { display: inline-flex; align-items: center; text-decoration: none; }
 .guest #answers, .guest .lab-views [data-view="answers"],
 .guest .fly-choice label:has(input[value="memory"]) { display: none !important; }
 /* no-lab mode (a hosted server): chat only */
-.no-lab .tabs, .no-lab .welcome-lab { display: none !important; }
+.no-lab .welcome-lab { display: none !important; }
+
+/* top nav */
+#top-nav {
+  display: flex;
+  justify-content: space-between;
+}
